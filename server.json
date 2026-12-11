@@ -1,0 +1,515 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.paritysci/parity",
+  "title": "Parity",
+  "description": "Protein reference data, GPU scientific compute, and lab assay MCP server.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.paritysci.com/mcp",
+  "repository": {
+    "url": "https://github.com/paritysci/parity-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.paritysci.com"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "documentation_url": "https://www.paritysci.com/mcp",
+      "compute_docs_url": "https://compute.paritysci.com/docs/mcp",
+      "lab_docs_url": "https://lab.paritysci.com/docs/api/mcp",
+      "privacy_url": "https://www.paritysci.com/privacy",
+      "terms_url": "https://www.paritysci.com/terms",
+      "security_url": "https://www.paritysci.com/security",
+      "oauth": {
+        "protected_resource_metadata": "https://mcp.paritysci.com/.well-known/oauth-protected-resource",
+        "authorization_server_metadata": "https://mcp.paritysci.com/.well-known/oauth-authorization-server",
+        "pkce_methods": [
+          "S256"
+        ],
+        "dcr_supported": true,
+        "cimd_supported": true,
+        "scopes": [
+          "compute:read",
+          "compute:run",
+          "lab:read",
+          "lab:write",
+          "lab:approve",
+          "lab:billing"
+        ],
+        "optional_scopes": [
+          "lab:approve",
+          "lab:billing"
+        ]
+      },
+      "tools_count": 33,
+      "tools": [
+        {
+          "name": "get_connection",
+          "description": "Read your connected Parity account, OAuth client, granted scopes, and both Compute and Lab prepaid balances.",
+          "public": false,
+          "scopes": [],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "data_lookup_uniprot",
+          "description": "Free cached UniProtKB protein lookup (by accession) or search (by query). Pass either accession or query, never both. Returns canonical sequence, domains, active/binding sites, known mutations, PDB IDs, and CC-BY-4.0 attribution.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "data_fetch_pdb",
+          "description": "Free cached RCSB PDB structure lookup (by 4-char pdb_id) or full-text search (by query). Pass either pdb_id or query, never both. Returns chains, ligands, 3D docking boxes for uni-dock/gnina, presigned .cif.gz URL (structure_cif_url), and structure_pdb_url.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "data_fetch_alphafold",
+          "description": "Free cached AlphaFold DB structure lookup by UniProt accession. Returns mean pLDDT, plddt_bands residue counts, PAE links, presigned .cif.gz URL (structure_cif_url), and structure_pdb_url.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "compute_list_models",
+          "description": "List all available protein and molecular AI compute models with capabilities and exact pricing. Filter optionally by capability family.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "compute_get_model",
+          "description": "Get complete metadata, pricing, scientific caveats, and JSON schemas for a single compute model.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "compute_estimate_job",
+          "description": "Validate inputs and compute deterministic upfront cost estimate, hold, and runtime cap without spending credits.",
+          "public": true,
+          "scopes": [
+            "compute:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "compute_submit_job",
+          "description": "Submit a GPU inference job charged to your prepaid compute balance. Guarded by your per-account MCP auto-approve spend limit.",
+          "public": false,
+          "scopes": [
+            "compute:run"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "compute_list_jobs",
+          "description": "List your Compute jobs with optional status or model filters and pagination.",
+          "public": false,
+          "scopes": [
+            "compute:read",
+            "compute:run"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "compute_get_job",
+          "description": "Fetch status, inline output, artifact download URLs, warnings, and exact billed cost for a compute job.",
+          "public": false,
+          "scopes": [
+            "compute:read",
+            "compute:run"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "compute_cancel_job",
+          "description": "Cancel a queued or running compute job, terminating its remote container and settling or releasing the hold.",
+          "public": false,
+          "scopes": [
+            "compute:run"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "compute_get_usage",
+          "description": "Inspect your prepaid compute balance, active holds, MCP auto-approve spend limit, and per-model usage breakdown.",
+          "public": false,
+          "scopes": [
+            "compute:read",
+            "compute:run"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_list_services",
+          "description": "Compact overview of wet-lab services. Set service_id for full details.",
+          "public": true,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_estimate_experiment",
+          "description": "Check wet-lab eligibility, blockers, pricing and handoff URL.",
+          "public": true,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_get_sample_package",
+          "description": "Get archived sample summary, preview rows and PDF/CSV/JSON URLs.",
+          "public": true,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_list_requests",
+          "description": "Find wet-lab requests. Page with next_cursor.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_get_request",
+          "description": "Defaults to status (action, readiness, results). Use full for drafts, sequences and history, submission with revision for frozen inputs, or expression_plan for accepted plans.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_validate_draft",
+          "description": "Validate wet-lab draft inputs or an exact saved revision.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_save_draft",
+          "description": "Create or patch a wet-lab draft. Keep omitted fields. Confirm scope changes.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_import_samples",
+          "description": "Preview CSV/FASTA or commit import_id onto a wet-lab draft.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_get_file",
+          "description": "Read an attached wet-lab input file (paged by offset and length).",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_manage_file",
+          "description": "Attach an input file or reserve an upload URL for a wet-lab draft.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_close_request",
+          "description": "Discard, withdraw or cancel a wet-lab request or pre-scheduled order.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_send_message",
+          "description": "Send a message or feedback on a wet-lab request.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_request_quote",
+          "description": "Request a quote for a wet-lab draft revision. Confirm renewals with retry_key.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_review_quote",
+          "description": "Show wet-lab quote terms for explicit customer approval.",
+          "public": false,
+          "scopes": [
+            "lab:approve"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_confirm_quote",
+          "description": "Confirm a wet-lab quote decision after explicit approval. Accept requires amount and currency.",
+          "public": false,
+          "scopes": [
+            "lab:approve"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_get_payment",
+          "description": "Read wet-lab billing status and lab readiness.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_arrange_billing",
+          "description": "Run a wet-lab billing action offered by lab_get_payment.",
+          "public": false,
+          "scopes": [
+            "lab:billing"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "lab_list_releases",
+          "description": "Find wet-lab result releases or poll updates.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_get_release",
+          "description": "Read wet-lab release data and exports. Page files with file_offset.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_query_results",
+          "description": "Read a wet-lab sample, measurement or curve from a release.",
+          "public": false,
+          "scopes": [
+            "lab:read"
+          ],
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "lab_create_followup",
+          "description": "Draft a follow-up wet-lab request or request expression rerun review.",
+          "public": false,
+          "scopes": [
+            "lab:write"
+          ],
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        }
+      ]
+    }
+  }
+}

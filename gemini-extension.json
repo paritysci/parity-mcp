@@ -1,0 +1,13 @@
+{
+  "name": "parity",
+  "version": "1.0.0",
+  "description": "Parity protein reference data, 42 GPU molecular AI compute models, and 5 analytical lab assay workflows via https://mcp.paritysci.com",
+  "mcpServers": {
+    "parity": {
+      "httpUrl": "https://mcp.paritysci.com",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "parity",
+  "version": "1.0.0",
+  "description": "Protein reference data, GPU scientific compute, and lab assay MCP server.",
+  "author": {
+    "name": "Parity",
+    "email": "hello@paritysci.com",
+    "url": "https://www.paritysci.com"
+  },
+  "homepage": "https://www.paritysci.com/mcp",
+  "repository": "https://github.com/paritysci/parity-mcp",
+  "license": "MIT",
+  "mcpServers": "../.mcp.json"
+}

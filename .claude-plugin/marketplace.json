@@ -1,0 +1,14 @@
+{
+  "name": "paritysci",
+  "owner": {
+    "name": "Parity",
+    "email": "hello@paritysci.com"
+  },
+  "plugins": [
+    {
+      "name": "parity",
+      "source": "./",
+      "description": "Protein reference data, GPU scientific compute, and lab assay MCP server."
+    }
+  ]
+}

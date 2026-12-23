@@ -1,7 +1,7 @@
 {
   "name": "parity",
   "version": "1.0.0",
-  "description": "Protein reference data, GPU scientific compute, and lab assay MCP server.",
+  "description": "Reference data, 55 scientific compute models, and physical lab assays over MCP.",
   "author": {
     "name": "Parity",
     "email": "hello@paritysci.com",

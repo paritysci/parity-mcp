@@ -2,9 +2,9 @@
 name: parity-protein-design
 description: "Runs an autonomous, multi-round protein binder design loop on Parity Compute (MCP or parity-cli) using fast orthogonal refold panels, automatic $0 output caching, compute_triage falsification and MaxMin diversity ranking, and OpenMM/PROPKA escalation with zero local GPUs. Use when designing, screening, triaging, or escalating protein binders, miniproteins, nanobodies, or pH-switch candidates via Parity."
 license: MIT
-compatibility: "Requires network access and either the Parity MCP server (https://mcp.paritysci.com, OAuth 2.1) or parity-cli >= 0.2.0 with PARITY_API_KEY set for CLI/scripted loops."
+compatibility: "Requires network access and either the Parity MCP server (https://mcp.paritysci.com, OAuth 2.1) or parity-cli >= 0.3.0 with PARITY_API_KEY set for CLI/scripted loops."
 metadata:
-  version: "1.0"
+  version: "1.1"
   skill-author: Parity
   website: https://www.paritysci.com
   docs: https://compute.paritysci.com/docs/mcp
@@ -17,7 +17,7 @@ metadata:
 
 # Parity Protein Design Loop
 
-A portable, agent-agnostic workflow for **Claude Code, Codex, Antigravity, and Cursor** to run closed-loop protein binder discovery on **Parity** ([`https://mcp.paritysci.com`](https://mcp.paritysci.com), [`https://compute.paritysci.com`](https://compute.paritysci.com), and [`parity-cli`](https://pypi.org/project/parity-cli/) v0.2+).
+A portable, agent-agnostic workflow for **Claude Code, Codex, Antigravity, and Cursor** to run closed-loop protein binder discovery on **Parity** ([`https://mcp.paritysci.com`](https://mcp.paritysci.com), [`https://compute.paritysci.com`](https://compute.paritysci.com), and [`parity-cli`](https://pypi.org/project/parity-cli/) v0.3+).
 
 Design principles distilled from 119 public Proteinbase GitHub profiles (462 repositories):
 - **Hard rails live in Parity Compute/MCP** (budget caps, automatic output caching, MSA deduplication, `compute_triage` falsifiers, and symmetry-aware DockQ).
@@ -27,8 +27,8 @@ Design principles distilled from 119 public Proteinbase GitHub profiles (462 rep
 
 ## Prerequisites
 
-- **Interactive agent (MCP):** Connect `https://mcp.paritysci.com` (OAuth 2.1 + PKCE, **37 tools**; 9 read-only reference data and discovery tools work without authentication).
-- **CLI / scripted loops:** `pip install parity-cli` (v0.2+) and `export PARITY_API_KEY="lgc_..."`.
+- **Interactive agent (MCP):** Connect `https://mcp.paritysci.com` (OAuth 2.1 + PKCE, **39 tools**; 9 read-only reference data and discovery tools work without authentication).
+- **CLI / scripted loops:** `pip install parity-cli` (v0.3+) and `export PARITY_API_KEY="lgc_..."`.
 - **No local GPUs, model weights, or CUDA environments.**
 
 ---
@@ -148,6 +148,18 @@ Key signals checked automatically (results are cached for 30 minutes):
    - `openmm-relax` → `openmm-two-state-mmgbsa` (explicit two-state ΔΔG at pH 7.4 vs 6.0)
    - `foldseek` (structural novelty vs wwPDB)
 3. Validate the final submission CSV (`name,sequence,molecule_class`, unique sequences, length/AA rules) or request a lab assay quote directly via `lab_request_quote`.
+
+### Visual Inspection & Interface Profiling
+Before locking a shortlist or submitting wet-lab orders, inspect top complexes directly in 3D and verify real interface chemistry:
+- **Profile chemical contacts (`$0.002`, CPU):** Run `interface-profiler` on a complex (`structure: { "uri": "parity://..." }`, `mode: "protein_protein"`, `chain_a`, `chain_b`) to compute H-bonds, salt bridges, π-stacking/π-cation, hydrophobic contacts, and per-residue ΔSASA.
+- **Compare WT vs mutant / multi-model poses (`$0.003`, CPU):** Run `structure-compare` to generate superposed models, RMSD, and gained/lost/conserved contact diffs.
+- **Inline 3D viewer in MCP Apps hosts (`$0`):** Call `compute_view_structure` in Antigravity App, Claude Desktop / claude.ai, ChatGPT, VS Code, or Grok Build — pass `{ "job_id": "<id>" }`, `{ "pdb_id": "1BRS" }`, or `{}` to pick from recent structure jobs.
+- **Offline HTML export in terminal CLIs (Claude Code CLI, Codex CLI, `agy` CLI):** Export the exact same self-contained `3Dmol.js` viewer (zero external network requests) with:
+  ```bash
+  parity view <job_id|file.cif> --open
+  # or save to a specific file without opening a browser:
+  parity view <job_id|file.cif> --out ./viewer.html --title "Candidate 01"
+  ```
 
 ---
 

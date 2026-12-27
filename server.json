@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.paritysci/parity",
   "title": "Parity",
-  "description": "Reference data, 55 scientific compute models, and physical lab assays over MCP.",
-  "version": "1.0.0",
+  "description": "Reference data, 57 scientific compute models, and physical lab assays over MCP.",
+  "version": "1.1.0",
   "websiteUrl": "https://www.paritysci.com/mcp",
   "repository": {
     "url": "https://github.com/paritysci/parity-mcp",
@@ -44,7 +44,7 @@
           "lab:billing"
         ]
       },
-      "tools_count": 33,
+      "tools_count": 37,
       "tools": [
         "get_connection",
         "data_lookup_uniprot",
@@ -54,10 +54,14 @@
         "compute_get_model",
         "compute_estimate_job",
         "compute_submit_job",
+        "compute_submit_batch",
+        "compute_get_batch",
+        "compute_cancel_batch",
         "compute_list_jobs",
         "compute_get_job",
         "compute_cancel_job",
         "compute_get_usage",
+        "compute_triage",
         "lab_list_services",
         "lab_estimate_experiment",
         "lab_get_sample_package",

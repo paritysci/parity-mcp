@@ -1,5 +1,6 @@
 {
   "name": "paritysci",
+  "description": "Official Parity MCP server and skills marketplace (https://mcp.paritysci.com).",
   "owner": {
     "name": "Parity",
     "email": "hello@paritysci.com"
@@ -8,7 +9,7 @@
     {
       "name": "parity",
       "source": "./",
-      "description": "Reference data, 55 scientific compute models, and physical lab assays over MCP."
+      "description": "Reference data, 57 scientific compute models, physical lab assays, and the parity-protein-design loop skill over MCP."
     }
   ]
 }

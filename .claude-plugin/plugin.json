@@ -1,7 +1,7 @@
 {
   "name": "parity",
-  "version": "1.0.0",
-  "description": "Reference data, 55 scientific compute models, and physical lab assays over MCP.",
+  "version": "1.1.0",
+  "description": "Reference data, 57 scientific compute models, physical lab assays, and the parity-protein-design loop skill over MCP.",
   "author": {
     "name": "Parity",
     "email": "hello@paritysci.com",
@@ -10,5 +10,5 @@
   "homepage": "https://www.paritysci.com/mcp",
   "repository": "https://github.com/paritysci/parity-mcp",
   "license": "MIT",
-  "mcpServers": "../.mcp.json"
+  "mcpServers": "./.mcp.json"
 }

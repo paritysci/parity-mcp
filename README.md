@@ -6,6 +6,8 @@ The cloud for computational and physical science, over MCP. Remote Streamable HT
 - **Documentation:** [www.paritysci.com/mcp](https://www.paritysci.com/mcp) · [Compute MCP Docs](https://compute.paritysci.com/docs/mcp) · [Lab MCP Docs](https://lab.paritysci.com/docs/api/mcp)
 - **SDK & Workflow Examples:** [paritysci/parity-examples](https://github.com/paritysci/parity-examples)
 
+> **7-Day Free Trial:** Eligible new accounts automatically activate a 7-day free trial on Parity Compute (Starter preview, 5 concurrent jobs, no credit card required) upon OAuth 2.1 sign-in. Afterward, continue on Starter ($20/mo, 5 concurrent jobs) or pay-as-you-go from $0.001/run.
+
 ---
 
 ## Quick Install
